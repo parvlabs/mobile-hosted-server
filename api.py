@@ -1399,6 +1399,7 @@ def network_info():
 
 @app.route("/api/network/ping", methods=["GET"])
 def network_ping():
+    """Measure TCP latency to local gateway, Cloudflare DNS, and Google DNS."""
     def measure_tcp(host, port=53, timeout=1.2):
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         s.settimeout(timeout)
@@ -2566,6 +2567,7 @@ def serve_static_site(subpath):
 # ================================================================
 @app.route("/api/sites", methods=["GET"])
 def list_sites():
+    """List root and sub-folder static sites under public_html/."""
     sites = []
     root_index = os.path.join(PUBLIC_HTML_DIR, "index.html")
     root_has_index = os.path.exists(root_index)
@@ -2622,6 +2624,7 @@ def list_sites():
 @app.route("/api/sites/create", methods=["POST"])
 @require_token
 def create_site():
+    """Create a new static sub-site directory with a starter index.html."""
     data = request.get_json(silent=True) or {}
     site_name = secure_filename(data.get("name", "").strip().lower().replace(" ", "-"))
     if not site_name:
@@ -2682,6 +2685,7 @@ def create_site():
 @app.route("/api/sites/<site_name>", methods=["DELETE"])
 @require_token
 def delete_site(site_name):
+    """Delete a static sub-site directory from public_html/."""
     site_name = secure_filename(site_name.strip())
     if not site_name:
         return jsonify({"error": "Invalid site name"}), 400
