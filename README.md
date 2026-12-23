@@ -181,7 +181,10 @@ An automated recurring background supervisor handles shared storage backups, cac
 mobile-hosted-server/
 ├── api.py              # Flask backend REST API (telemetry, storage, services, logs, cron, DDNS, PIN auth)
 ├── index.html          # Claymorphism frontend dashboard (sidebar, file explorer, telemetry chart, modals)
+├── manifest.json       # PWA Web App Manifest with shortcuts
+├── sw.js               # PWA Service Worker for offline shell caching
 ├── public_html/        # Hosted static website directory served at /site/
+├── tests/              # Automated unittest suite for API & PWA endpoints
 ├── docs/
 │   └── screenshots/    # High-resolution UI showcase screenshots
 ├── run_local.py        # Cross-platform runner for Windows / macOS / Linux
@@ -191,8 +194,18 @@ mobile-hosted-server/
 ├── start-dashboard.sh  # Foreground HTTP server debug launcher
 ├── start-server.sh     # Boot script for Termux:Boot app
 ├── requirements.txt    # Python dependencies
+├── CONTRIBUTING.md     # Contributor guide
+├── SECURITY.md         # Security architecture & reporting policy
+├── CHANGELOG.md        # Version release history
 ├── .gitignore          # Security rules (ignores tokens, pins, logs, uploaded files)
 └── README.md           # Documentation & visual showcase
+```
+
+### 🧪 Running Tests
+
+```bash
+python -m py_compile api.py run_local.py
+python -m unittest discover -s tests -v
 ```
 
 ---
