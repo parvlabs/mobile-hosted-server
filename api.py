@@ -2723,6 +2723,7 @@ def _save_notes(notes):
 @app.route("/api/notes", methods=["GET"])
 @require_token
 def get_notes():
+    """Return all saved notes sorted by pinned status and update time."""
     notes = _load_notes()
     notes.sort(key=lambda n: (not n.get("pinned", False), -n.get("updated_at", 0)))
     return jsonify({"notes": notes})
@@ -2731,6 +2732,7 @@ def get_notes():
 @app.route("/api/notes", methods=["POST"])
 @require_token
 def save_note():
+    """Create or update a scratchpad note or code snippet."""
     data = request.get_json(silent=True) or {}
     note_id = data.get("id") or f"note_{secrets.token_hex(4)}"
     title = (data.get("title") or "Untitled Note").strip()
@@ -2770,6 +2772,7 @@ def save_note():
 @app.route("/api/notes/<note_id>", methods=["DELETE"])
 @require_token
 def delete_note(note_id):
+    """Delete a scratchpad note by ID."""
     notes = _load_notes()
     filtered = [n for n in notes if n.get("id") != note_id]
     if len(filtered) == len(notes):
@@ -2867,6 +2870,7 @@ def _run_rclone_sync_thread():
 @app.route("/api/rclone/status", methods=["GET"])
 @require_token
 def rclone_status():
+    """Return rclone installation state, configured remotes, and sync config."""
     rclone_bin = shutil.which("rclone") or "/data/data/com.termux/files/usr/bin/rclone"
     installed = bool(shutil.which("rclone") or os.path.exists("/data/data/com.termux/files/usr/bin/rclone"))
     remotes = []
@@ -2890,6 +2894,7 @@ def rclone_status():
 @app.route("/api/rclone/config", methods=["POST"])
 @require_token
 def rclone_save_config():
+    """Persist rclone remote target and sync mode settings."""
     data = request.get_json(silent=True) or {}
     cfg = _load_rclone_config()
     if "remote_name" in data:
@@ -2911,6 +2916,7 @@ def rclone_save_config():
 @app.route("/api/rclone/sync", methods=["POST"])
 @require_token
 def rclone_trigger_sync():
+    """Trigger an asynchronous background rclone backup sync."""
     global _rclone_thread
     with _rclone_lock:
         if _rclone_thread and _rclone_thread.is_alive():
