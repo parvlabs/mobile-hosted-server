@@ -1,5 +1,5 @@
 // Mobile Hosted Server — Service Worker (PWA Support)
-const CACHE_NAME = 'mobile-server-v1';
+const CACHE_NAME = 'mobile-server-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
