@@ -2166,6 +2166,7 @@ def bulk_zip_files():
         return jsonify({"error": "No paths provided"}), 400
 
     mem_buf = io.BytesIO()
+    added_count = 0
     with zipfile.ZipFile(mem_buf, "w", zipfile.ZIP_DEFLATED) as zf:
         for rel_path in paths:
             try:
@@ -2178,10 +2179,15 @@ def bulk_zip_files():
                             full_path = os.path.join(root, f)
                             arcname = os.path.relpath(full_path, os.path.dirname(target))
                             zf.write(full_path, arcname)
+                            added_count += 1
                 else:
                     zf.write(target, os.path.basename(target))
+                    added_count += 1
             except Exception:
                 continue
+
+    if added_count == 0:
+        return jsonify({"error": "No matching files found to archive"}), 404
 
     mem_buf.seek(0)
     log_event(f"Generated bulk zip of {len(paths)} items")
