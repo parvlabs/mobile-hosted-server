@@ -2815,6 +2815,15 @@ def _save_rclone_config(cfg):
 _rclone_lock = threading.Lock()
 _rclone_thread = None
 
+def _get_rclone_binary():
+    """Return the path to the rclone executable if installed, else None."""
+    found = shutil.which("rclone")
+    if found:
+        return found
+    termux_bin = "/data/data/com.termux/files/usr/bin/rclone"
+    return termux_bin if os.path.exists(termux_bin) else None
+
+
 def _run_rclone_sync_thread():
     cfg = _load_rclone_config()
     remote = cfg.get("remote_name")
@@ -2826,8 +2835,8 @@ def _run_rclone_sync_thread():
         _save_rclone_config(cfg)
         return
 
-    rclone_bin = shutil.which("rclone") or "/data/data/com.termux/files/usr/bin/rclone"
-    if not os.path.exists(rclone_bin) and not shutil.which("rclone"):
+    rclone_bin = _get_rclone_binary()
+    if not rclone_bin:
         cfg["last_status"] = "failed"
         cfg["last_log"] = "rclone command not found on system. Install with 'pkg install rclone' or download rclone binary."
         _save_rclone_config(cfg)
@@ -2871,8 +2880,8 @@ def _run_rclone_sync_thread():
 @require_token
 def rclone_status():
     """Return rclone installation state, configured remotes, and sync config."""
-    rclone_bin = shutil.which("rclone") or "/data/data/com.termux/files/usr/bin/rclone"
-    installed = bool(shutil.which("rclone") or os.path.exists("/data/data/com.termux/files/usr/bin/rclone"))
+    rclone_bin = _get_rclone_binary()
+    installed = bool(rclone_bin)
     remotes = []
     if installed:
         try:
