@@ -197,6 +197,22 @@ mobile-hosted-server/
 
 ---
 
+## 🔌 API Quick Reference
+
+| Endpoint | Method | Auth | Description |
+| --- | --- | --- | --- |
+| `/api/health` | `GET` | No | Lightweight uptime & timestamp probe |
+| `/api/status` | `GET` | No | Full CPU, RAM, storage, battery, and device telemetry |
+| `/api/network/ping` | `GET` | No | TCP latency check to gateway, `1.1.1.1`, and `8.8.8.8` |
+| `/api/files` | `GET` / `DELETE` | Token | List directory contents or move item to trash |
+| `/api/files/search` | `GET` | Token | Recursive search across `shared/` |
+| `/api/files/bulk-zip` | `GET` / `POST` | Token | Download selected files/folders as a `.zip` |
+| `/api/sites` | `GET` | No | List hosted static sites under `public_html/` |
+| `/api/notes` | `GET` / `POST` | Token | List or save Scratchpad notes & snippets |
+| `/api/rclone/status` | `GET` | Token | Check Rclone installation & sync status |
+
+---
+
 ## 🔒 Security Model
 
 * **Sandboxed Storage**: File Manager access is strictly confined to `~/server/shared/`. Path traversal (`../`, absolute paths, symlinks) is blocked via sanitized path resolution.
