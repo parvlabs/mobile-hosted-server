@@ -1252,6 +1252,16 @@ def pwa_icon512():
     return send_from_directory(SERVER_DIR, "icon-512.png", mimetype="image/png")
 
 
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    """Lightweight unauthenticated health probe for uptime monitors."""
+    return jsonify({
+        "status": "ok",
+        "uptime_seconds": get_uptime_seconds(),
+        "timestamp": int(time.time())
+    })
+
+
 @app.route("/api/status", methods=["GET"])
 def status():
     dev_meta = get_device_info_meta()
