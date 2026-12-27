@@ -13,6 +13,7 @@ import os
 import sys
 import time
 import socket
+import argparse
 import webbrowser
 import subprocess
 import signal
@@ -54,6 +55,10 @@ def get_pin():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Run Mobile Hosted Server locally.")
+    parser.add_argument("--no-browser", action="store_true", help="Do not open the dashboard automatically")
+    args = parser.parse_args()
+
     print("=" * 66)
     print("       MOBILE HOSTED SERVER — LOCAL RUNNER & PREVIEW       ")
     print("=" * 66)
@@ -102,11 +107,12 @@ def main():
     print("=" * 66)
     print("\nPress Ctrl+C to stop both servers...\n")
 
-    # Open default browser
-    try:
-        webbrowser.open(dashboard_url)
-    except Exception:
-        pass
+    # Open default browser unless --no-browser is passed
+    if not args.no_browser:
+        try:
+            webbrowser.open(dashboard_url)
+        except Exception:
+            pass
 
     try:
         while True:
