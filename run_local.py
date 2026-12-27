@@ -25,12 +25,14 @@ DASHBOARD_PORT = 8080
 
 
 def is_port_in_use(port):
+    """Return True if a TCP service is already listening on localhost:port."""
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.settimeout(0.5)
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
 def get_token():
+    """Read the persisted API bearer token, or return a fallback hint."""
     if os.path.exists(TOKEN_FILE):
         try:
             with open(TOKEN_FILE, "r") as f:
@@ -41,6 +43,7 @@ def get_token():
 
 
 def get_pin():
+    """Read the persisted 6-digit pairing PIN, or return a fallback hint."""
     if os.path.exists(PIN_FILE):
         try:
             with open(PIN_FILE, "r") as f:
