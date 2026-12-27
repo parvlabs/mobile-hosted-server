@@ -1,6 +1,6 @@
 Flask>=3.0.0
 flask-cors>=4.0.0
-psutil>=5.9.0; sys_platform != "android"
+psutil>=7.2.2; sys_platform != "android"
 
 # Optional enhancements (recommended for QR pairing & PWA icon generation)
 qrcode>=7.4.2
