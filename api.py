@@ -1262,6 +1262,17 @@ def health_check():
     })
 
 
+@app.route("/api/version", methods=["GET"])
+def api_version():
+    """Return server version and Python runtime metadata."""
+    return jsonify({
+        "name": "Mobile Hosted Server",
+        "version": "2.0.0",
+        "python": platform.python_version(),
+        "platform": platform.system().lower(),
+    })
+
+
 @app.route("/api/status", methods=["GET"])
 def status():
     dev_meta = get_device_info_meta()
