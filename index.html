@@ -1440,7 +1440,7 @@
                 <!-- Recursive Search Bar & Deep Filtering -->
         <div style="display: flex; gap: 10px; margin-bottom: 14px; align-items: center;">
           <div style="position: relative; flex: 1;">
-            <input type="text" id="fileSearchInput" class="clay-input" placeholder="🔍 Search all files across nested folders in realtime..." style="width: 100%; padding-left: 38px; height: 40px; font-weight: 600;">
+            <input type="text" id="fileSearchInput" class="clay-input" placeholder="🔍 Search all files across nested folders (Ctrl+K)..." style="width: 100%; padding-left: 38px; height: 40px; font-weight: 600;">
             <span style="position: absolute; left: 14px; top: 10px; font-size: 15px; opacity: 0.6; pointer-events: none;">🔍</span>
             <button id="btnClearSearch" class="clay-btn clay-btn-sm" style="position: absolute; right: 8px; top: 6px; padding: 3px 10px; font-size: 11.5px; display: none;">✕ Clear Search</button>
           </div>
@@ -3815,6 +3815,17 @@ if (btnClearSearch) {
     renderDirectoryEntries();
   });
 }
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    switchView('Storage');
+    if (searchInput) {
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+});
 
 async function runFileSearch(query) {
   const container = document.getElementById('fileTable');
