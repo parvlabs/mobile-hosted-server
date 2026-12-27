@@ -14,6 +14,15 @@ class TestHealthAndPWA(unittest.TestCase):
         self.assertIn("uptime_seconds", data)
         self.assertIn("timestamp", data)
 
+    def test_version_endpoint(self):
+        res = self.client.get("/api/version")
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertEqual(data.get("name"), "Mobile Hosted Server")
+        self.assertIn("version", data)
+        self.assertIn("python", data)
+        self.assertEqual(res.headers.get("X-Robots-Tag"), "noindex, nofollow")
+
     def test_pwa_manifest(self):
         res = self.client.get("/manifest.json")
         self.assertEqual(res.status_code, 200)
