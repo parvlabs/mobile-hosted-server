@@ -2006,6 +2006,7 @@ def download_folder_zip():
 @app.route("/api/files/search", methods=["GET"])
 @require_token
 def search_files():
+    """Recursively search files and folders inside shared/ matching query `q`."""
     q = (request.args.get("q") or "").strip().lower()
     base_rel = (request.args.get("path") or "").strip()
     if not q:
@@ -2068,6 +2069,7 @@ def search_files():
 @app.route("/api/files/bulk-delete", methods=["POST"])
 @require_token
 def bulk_delete_files():
+    """Move multiple files or folders to trash, or permanently delete them."""
     data = request.get_json(silent=True) or {}
     paths = data.get("paths") or []
     permanent = bool(data.get("permanent", False))
@@ -2124,6 +2126,7 @@ def bulk_delete_files():
 @app.route("/api/files/bulk-move", methods=["POST"])
 @require_token
 def bulk_move_files():
+    """Move multiple files or folders into a destination directory within shared/."""
     data = request.get_json(silent=True) or {}
     paths = data.get("paths") or []
     dest_dir = (data.get("dest_dir") or "").strip()
@@ -2166,6 +2169,7 @@ def bulk_move_files():
 @app.route("/api/files/bulk-zip", methods=["GET", "POST"])
 @require_token
 def bulk_zip_files():
+    """Stream an on-the-fly ZIP archive containing multiple selected paths."""
     if request.method == "POST":
         data = request.get_json(silent=True) or {}
         paths = data.get("paths") or []
