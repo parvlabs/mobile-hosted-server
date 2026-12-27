@@ -4,4 +4,4 @@ psutil>=5.9.0; sys_platform != "android"
 
 # Optional enhancements (recommended for QR pairing & PWA icon generation)
 qrcode>=7.4.2
-Pillow>=10.0.0
+Pillow>=13.0.0
