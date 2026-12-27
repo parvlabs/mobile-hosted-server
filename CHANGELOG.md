@@ -3,9 +3,11 @@
 All notable changes to **Mobile Hosted Server** will be documented in this file.
 
 ## [Unreleased]
-- Added `/api/health` endpoint for lightweight uptime monitoring.
-- Added automated unit test suite under `tests/` and GitHub Actions CI.
-- Added repository documentation (`CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates).
+- Added `/api/health` and `/api/version` endpoints for uptime monitoring and runtime diagnostics.
+- Added `--no-browser` flag to `run_local.py` and guarded `termux-wake-lock` in `start-server.sh`.
+- Added `Ctrl+K` / `Cmd+K` keyboard shortcut to focus recursive file search.
+- Added `X-Robots-Tag: noindex, nofollow` defense-in-depth header.
+- Added automated unit test suite under `tests/`, GitHub Actions CI, and Dependabot configuration.
 
 ## [2.0.0] - 2026-11-25
 ### Added
