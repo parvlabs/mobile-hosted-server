@@ -333,6 +333,7 @@ def apply_security_headers_and_log(response):
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
 
     # Redact sensitive query parameters (e.g. ?token=) from logs
     try:
