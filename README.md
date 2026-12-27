@@ -84,7 +84,7 @@ An automated recurring background supervisor handles shared storage backups, cac
 
 ### 📁 Cloud Storage & File Manager
 * 📥 **Drag-and-Drop Direct Upload**: Drag single files or entire nested folder trees directly from your desktop into the File Explorer for seamless background upload.
-* 🔍 **Recursive Deep Search**: Real-time debounced in-browser search finding any file or directory across nested subfolders in milliseconds.
+* 🔍 **Recursive Deep Search (`Ctrl+K`)**: Real-time debounced in-browser search finding any file or directory across nested subfolders in milliseconds.
 * ☑️ **Multi-Select & Bulk Actions**: Select multiple files/folders via checkboxes with a floating clay action bar for **Bulk Download (ZIP)**, **Bulk Move**, and **Bulk Trash**.
 * 📖 **In-Browser Markdown & PDF Viewers**: Render `.md` documentation with formatted typography and preview `.pdf` files without downloading first.
 * 📦 **ZIP Upload & Auto-Extraction**: Upload `.zip` archives with 1-click automatic unpacking or store archives as-is.
@@ -215,6 +215,7 @@ python -m unittest discover -s tests -v
 | Endpoint | Method | Auth | Description |
 | --- | --- | --- | --- |
 | `/api/health` | `GET` | No | Lightweight uptime & timestamp probe |
+| `/api/version` | `GET` | No | Server version and Python runtime metadata |
 | `/api/status` | `GET` | No | Full CPU, RAM, storage, battery, and device telemetry |
 | `/api/network/ping` | `GET` | No | TCP latency check to gateway, `1.1.1.1`, and `8.8.8.8` |
 | `/api/files` | `GET` / `DELETE` | Token | List directory contents or move item to trash |
